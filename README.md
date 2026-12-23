@@ -11,6 +11,7 @@ Use Chrome or Firefox on a computer. We did not do tests in Safari or on a phone
 
 - **Lane:** one data file on the page, with its settings and its sound.
 - **Trace:** a signal over time, for example dF/F or speed.
+- **Ethogram:** a list that gives the behavioral syllable of the animal in each video frame.
 - **Event:** one moment in time, for example the start of a rear.
 - **Loop:** the part of the recording that you select to play again and again, or to save.
 
@@ -38,6 +39,17 @@ time_s,dFF
 47.02
 ```
 
+**Behavioral syllables (ethogram).** Make a file with one whole number for each video frame, one number on each line:
+
+```
+4
+4
+17
+```
+
+- Give a frame with no syllable the number -1, or NaN. Do not leave an empty line.
+- The page uses the frame rate and the offset of the video. If your numbers have a different rate, type it in **Frames a second** on the lane.
+
 **Video.** Use an MP4 file with H.264 video. The page cannot play AVI files.
 
 **SLEAP and UMAP.** The page does not read these files directly.
@@ -54,6 +66,7 @@ time_s,dFF
 3. Drop your dF/F file in the box with the dashed line, below the lanes. The file becomes a **Trace as notes** lane.
 4. Wait until the plot appears. A recording of one hour can take 10 seconds.
 5. Drop your event files in the same box. Each file becomes a **Drum** lane.
+   A file of behavioral syllables becomes an **Ethogram** lane.
 6. Click **Play**.
 
 The first time that you open the page, it downloads 47 MB. The first time that you click **Play**, it downloads its instrument sounds (148 MB). Wait for each download to end.
@@ -64,6 +77,7 @@ The page selects the type of lane from the numbers in the file. If the type is n
 
 - **Trace:** a high value plays a high note, and a low value plays a low note. The page plays 20 notes for each second of the recording.
 - **Events:** each event plays one drum hit.
+- **Ethogram:** each change of syllable plays one drum hit. The drum is the same for all syllables. A strip shows each syllable in its own color.
 
 The page smooths a trace by 0.1 seconds before it selects the notes. The line on the plot shows your values without this change.
 
@@ -105,6 +119,7 @@ A saved video can be 30 minutes long at most. At 1/5 of real time, a loop of 6 m
 | "This browser cannot play" and the name of your video | Convert the video to MP4 with H.264. |
 | A message about a MATLAB version 7.3 file | In MATLAB, save the variable again with `save('x.mat', 'x', '-v7')`. |
 | The video and the data do not agree in time | Point at an event on the plot and look at the video. Then change **Offset (s)**. |
+| A message that the numbers and the video frames do not agree | Make sure that the file has one number for each frame of this video. If it does not, type the correct rate in **Frames a second** on the lane. |
 | The wrong column plays | Type the correct column numbers in **Time column** and **Value column**. |
 
 ## Other files that the page reads
